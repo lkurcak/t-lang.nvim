@@ -26,7 +26,7 @@ or with lazy.nvim:
 
 No `setup()` call is needed. Code is indented with four spaces as you type,
 the way `t fmt` lays it out, and pressing Enter in a comment continues it,
-`///` doc comments included. Errors and warnings show up as you type, and you
+`///` and `//!` doc comments included. Errors and warnings show up as you type, and you
 can jump between them with `]d` / `[d`. Many come with a fix: press `gra` (code
 action) to apply it, like removing a `match` arm that can never run. Code that
 can never run is also shown faded.
@@ -80,10 +80,11 @@ When you open a T file, the plugin has `t` install its tree-sitter parser and
 highlight queries into Neovim's `site` directory (`t tree-sitter`), so what's
 highlighted always matches what your `t` accepts. `t` carries them itself, so
 this needs no network or C compiler, and it leaves them alone when they're
-already up to date, so it's done once per session. A `t` older than 0.24.0
-has the grammar of its version fetched from GitHub and built with your C
-compiler (`$CC`, or `cc`) instead, the first time and after you upgrade it.
+already up to date, so it's done once per session. It needs `t` 0.24.0 or
+newer.
 
 To turn that off, set `vim.g.t_lang_auto_install = false` before opening a
-T file. `:TInstallParser` installs them by hand. To build them from a t-lang
-checkout instead, pass its path: `:TInstallParser ~/src/t-lang`.
+T file. `:TInstallParser` installs them by hand. To try those of another `t`,
+such as one built from a t-lang checkout, pass its path:
+`:TInstallParser ~/src/t-lang/target/release/t`. The next session puts back
+those of the `t` on your `$PATH`, unless that's turned off.

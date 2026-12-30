@@ -5,10 +5,9 @@ vim.filetype.add({ extension = { t = "t" } })
 
 vim.lsp.enable("t")
 
--- `:TInstallParser [path]` installs T's tree-sitter parser and highlight
--- queries, those of the `t` on $PATH, or builds them from a t-lang checkout
--- at `path` (with $CC, or `cc`). Opening a T file does it for you, the first
--- time and after upgrading `t`; see lua/t_lang/parser.lua.
+-- `:TInstallParser [t]` installs T's tree-sitter parser and highlight
+-- queries, those of the `t` on $PATH or of the one at `t`, such as a t-lang
+-- checkout's. Opening a T file does it for you; see lua/t_lang/parser.lua.
 vim.api.nvim_create_user_command("TInstallParser", function(opts)
   require("t_lang.parser").install(opts.args ~= "" and vim.fs.normalize(opts.args) or nil)
-end, { nargs = "?", complete = "dir", desc = "Install the tree-sitter parser for T" })
+end, { nargs = "?", complete = "file", desc = "Install the tree-sitter parser for T" })
